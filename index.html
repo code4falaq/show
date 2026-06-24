@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البناء المنهجي - العرض التقديمي المطور</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-teal: #0d9488;
+            --secondary-teal: #14b8a6;
+            --dark-accent: #064e40;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --gold-accent: #b45309;
+            --glow-color: rgba(20, 184, 166, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Modern Light Background Layout */
+        .slide-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 40px;
+            position: relative;
+            background: radial-gradient(circle at top right, #f0fdfa, var(--light-bg));
+            overflow: hidden;
+        }
+
+        /* Diagonal background split like the image (Lighter version) */
+        .slide-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(165deg, rgba(20, 184, 166, 0.1) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        /* Geometric accent shapes like in the image */
+        .accent-shape {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: var(--primary-teal);
+            opacity: 0.03;
+            transform: rotate(-45deg);
+            top: -20%;
+            left: -20%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .slide-container {
+            max-width: 1280px;
+            width: 100%;
+            text-align: center;
+            z-index: 5;
+            position: relative;
+        }
+
+        /* Sudan Map Background Silhouette */
+        .sudan-silhouette {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 75vh;
+            height: 75vh;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Flag_map_of_Sudan.svg/1200px-Flag_map_of_Sudan.svg.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.08;
+            filter: saturate(0.5);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Typography Customization */
+        h1.display-title {
+            font-size: 5.5rem;
+            font-weight: 950;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            color: var(--dark-accent);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .subtitle-badge {
+            background: var(--primary-teal);
+            color: var(--white);
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.8rem;
+            display: inline-block;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px var(--glow-color);
+        }
+
+        h2.slide-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary-teal);
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2.slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 0;
+            width: 100px;
+            height: 8px;
+            background: var(--gold-accent);
+            border-radius: 4px;
+        }
+
+        /* Content Card refinement */
+        .content-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(20, 184, 166, 0.1);
+            border-radius: 40px;
+            padding: 60px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.08);
+            text-align: right;
+            color: var(--text-dark);
+        }
+
+        .topic-item {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            color: var(--text-dark);
+        }
+
+        .topic-item i {
+            color: var(--gold-accent);
+            font-size: 2.5rem;
+        }
+
+        .slogan-quote {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-top: 40px;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .highlight-box {
+            border-right: 8px solid var(--primary-teal);
+            padding-right: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* Live Elements Styling */
+        .live-panel {
+            border: 2px solid var(--primary-teal);
+            padding: 40px;
+            border-radius: 35px;
+            background: rgba(20, 184, 166, 0.05);
+        }
+
+        .viz-bar {
+            width: 14px;
+            background: var(--primary-teal);
+            border-radius: 7px;
+            transition: height 0.1s ease;
+        }
+
+        /* Navigation Buttons - Improved Visibility for Light Mode */
+        .nav-btn {
+            position: fixed;
+            bottom: 40px;
+            background: var(--primary-teal);
+            border: none;
+            color: var(--white);
+            padding: 18px 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            z-index: 10000;
+            font-weight: 800;
+            box-shadow: 0 10px 30px rgba(13, 148, 136, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--dark-accent);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(13, 148, 136, 0.5);
+            color: var(--white);
+        }
+
+        .btn-prev {
+            left: 40px;
+            /* Swap logic for Arabic direction: Next is Left */
+        }
+
+        .btn-next {
+            right: 40px;
+            /* Previous is Right */
+        }
+
+        /* Keyboard hint */
+        .key-hint {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            opacity: 0.6;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            h1.display-title {
+                font-size: 3rem;
+            }
+
+            h2.slide-title {
+                font-size: 2.5rem;
+            }
+
+            .topic-item {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Slide 1: Welcome -->
+    <section id="slide-1" class="slide-section">
+        <div class="sudan-silhouette"></div>
+        <div class="accent-shape"></div>
+        <div class="slide-container">
+            <div class="subtitle-badge">تجارب سودانية مع برنامج البناء المنهجي</div>
+            <h1 class="display-title">حوار شباب السودان</h1>
+            <p class="slogan-quote">
+                «لأنَّ نَهضَةَ السُّودان تبدأُ من بناءِ الإنسان...»
+            </p>
+            <div class="mt-5 p-4 rounded-4 bg-white bg-opacity-50 border border-info border-opacity-25 d-inline-block">
+                <p class="h4 fw-bold mb-0">المتحدثون: محمد العبيد، محمد مصطفى، محمد السنهوري، محمد جمال</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 2: Agenda (New) -->
+    <section id="slide-2" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <h2 class="slide-title">برنامج اللقاء</h2>
+            <div class="content-card mt-5">
+                <div class="row g-4">
+                    <div class="col-md-6 text-end">
+                        <div class="mb-4 border-bottom pb-2">
+                            <span class="badge bg-teal me-2">1</span> مقدمة عن العلم ومركزية طلبه
+                        </div>
+                        <div class="mb-4 border-bottom pb-2">
+                            <span class="badge bg-teal me-2">2</span> التعريف الشامل بالبناء المنهجي
+                        </div>
+                        <div class="mb-4 border-bottom pb-2">
+                            <span class="badge bg-teal me-2">3</span> نصائح عملية للاستمرارية والإنجاز
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <div class="mb-4 border-bottom pb-2">
+                            <span class="badge bg-teal me-2">4</span> عرض تجارب الطلاب العملية
+                        </div>
+                        <div class="mb-4 border-bottom pb-2">
+                            <span class="badge bg-teal me-2">5</span> استقبال أسئلة ومشاركات الجمهور
+                        </div>
+                        <div class="mb-4 border-bottom pb-2">
+                            <span class="badge bg-teal me-2">6</span> تعليق وكلمة ضيف الشرف
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Topic 1 -->
+    <section id="slide-3" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <h2 class="slide-title">مركزية طلب العلم</h2>
+            <div class="content-card mt-5">
+                <div class="highlight-box">
+                    <p class="h3 fw-bold">المحور الأول: العلم والنهضة</p>
+                </div>
+                <ul class="topic-list">
+                    <li class="topic-item"><i class="bi bi-patch-check-fill"></i> شرف العلم ومكانته في الإسلام</li>
+                    <li class="topic-item"><i class="bi bi-patch-check-fill"></i> مركزية العلم في نهضة الأمم</li>
+                    <li class="topic-item"><i class="bi bi-patch-check-fill"></i> تجارب عملية في ربط العلم بالواقع
+                        السوداني</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Topic 2 -->
+    <section id="slide-4" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <h2 class="slide-title">شمولية البناء المنهجي</h2>
+            <div class="content-card mt-5">
+                <div class="highlight-box">
+                    <p class="h3 fw-bold">المحور الثاني: التعريف والمنهج</p>
+                </div>
+                <div class="row g-4 mt-2">
+                    <div class="col-md-4">
+                        <div class="p-4 border border-info rounded-4 bg-white bg-opacity-75">
+                            <i class="bi bi-diagram-3 display-4 text-teal"></i>
+                            <h4 class="mt-3 fw-black">المنهج</h4>
+                            <p>خارطة طريق واضحة تجمع العلم المقصد والأدوات.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 border border-info rounded-4 bg-white bg-opacity-75">
+                            <i class="bi bi-reception-4 display-4 text-teal"></i>
+                            <h4 class="mt-3 fw-black">التدرج</h4>
+                            <p>الانتقال المدروس من الأصول إلى الفروع والتعمق.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 border border-info rounded-4 bg-white bg-opacity-75">
+                            <i class="bi bi-shield-lock display-4 text-teal"></i>
+                            <h4 class="mt-3 fw-black">التأصيل</h4>
+                            <p>بناء حصانة شرعية وفكرية متينة تجاه المتغيرات.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Topic 3 -->
+    <section id="slide-5" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <h2 class="slide-title">الاستمرارية والإنجاز</h2>
+            <div class="content-card mt-5">
+                <div class="highlight-box">
+                    <p class="h3 fw-bold">المحور الثالث: نصائح عملية</p>
+                </div>
+                <ul class="topic-list">
+                    <li class="topic-item"><i class="bi bi-stars"></i> التخطيط اليومي وسر الاستمرارية</li>
+                    <li class="topic-item"><i class="bi bi-stars"></i> موازنة الأعباء مع رحلة التعلم</li>
+                    <li class="topic-item"><i class="bi bi-stars"></i> نصائح مجربة من واقع تجارب الطلاب</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Registration Timeline (New) -->
+    <section id="slide-6" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <h2 class="slide-title">مواعيد هامة</h2>
+            <div class="row g-5 mt-5">
+                <div class="col-md-6">
+                    <div class="content-card text-center" style="border-bottom: 10px solid var(--secondary-teal);">
+                        <i class="bi bi-calendar-check display-1 text-teal mb-4"></i>
+                        <h3 class="fw-black">بداية التسجيل</h3>
+                        <p class="display-5 fw-bold text-teal">1 يناير</p>
+                        <p class="h4 text-muted">12 رجب</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="content-card text-center" style="border-bottom: 10px solid #ef4444;">
+                        <i class="bi bi-calendar-x display-1 text-danger mb-4"></i>
+                        <h3 class="fw-black">نهاية التسجيل</h3>
+                        <p class="display-5 fw-bold text-danger">12 يناير</p>
+                        <p class="h4 text-muted">23 رجب</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7: How to Register (New) -->
+    <section id="slide-7" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <h2 class="slide-title">طريقة الانضمام</h2>
+            <div class="content-card mt-5 overflow-hidden">
+                <div class="row align-items-center">
+                    <div class="col-md-7 text-end">
+                        <div class="topic-item"><i class="bi bi-1-circle"></i> الدخول إلى قناة التيليجرام الرسمية</div>
+                        <div class="topic-item"><i class="bi bi-2-circle"></i> تعبئة بيانات التسجيل عبر البوت المخصص
+                        </div>
+                        <div class="topic-item"><i class="bi bi-3-circle"></i> تفعيل العضوية وبدء المرحلة التمهيدية
+                        </div>
+                        <div class="alert alert-info mt-4 fw-bold">
+                            <i class="bi bi-info-circle-fill"></i> التسجيل متاح الآن لجميع الطلاب السودانيين في الداخل
+                            والخارج.
+                        </div>
+                    </div>
+                    <div class="col-md-5 text-center">
+                        <div class="p-4 bg-white rounded-4 shadow-sm">
+                            <!-- Placeholder for QR Code image update -->
+                            <i class="bi bi-qr-code display-1 text-dark"></i>
+                            <p class="mt-3 fw-bold text-dark">امسح الكود للتسجيل</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 8: Question 1 -->
+    <section id="slide-8" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <div class="subtitle-badge">السؤال الأول</div>
+            <h2 class="slide-title mb-5">سؤال الوعي والبداية</h2>
+            <div class="content-card d-inline-block px-5">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="text-end">
+                        <p class="h3 fw-bold mb-1">المتحدث</p>
+                        <p class="h1 text-teal fw-black">أ. محمد جمال</p>
+                    </div>
+                    <i class="bi bi-person-video3 display-3 text-gold"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 9: Question 2 -->
+    <section id="slide-9" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <div class="subtitle-badge">السؤال الثاني</div>
+            <h2 class="slide-title mb-5">سؤال الحيرة قبل الدخول</h2>
+            <div class="content-card d-inline-block px-5">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="text-end">
+                        <p class="h3 fw-bold mb-1">المتحدث</p>
+                        <p class="h1 text-teal fw-black">أ. محمد العبيد</p>
+                    </div>
+                    <i class="bi bi-person-video3 display-3 text-gold"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 10: Question 3 -->
+    <section id="slide-10" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <div class="subtitle-badge">السؤال الثالث</div>
+            <h2 class="slide-title mb-5">سؤال الفهم والتصور</h2>
+            <div class="content-card d-inline-block px-5">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="text-end">
+                        <p class="h3 fw-bold mb-1">المتحدث</p>
+                        <p class="h1 text-teal fw-black">أ. محمد مصطفى</p>
+                    </div>
+                    <i class="bi bi-person-video3 display-3 text-gold"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 11: Question 4 (Important) -->
+    <section id="slide-11" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <div class="subtitle-badge bg-danger">السؤال الرابع (هام جداً)</div>
+            <h2 class="slide-title mb-5 text-danger">سؤال التردد والشبهات</h2>
+            <div class="content-card d-inline-block px-5" style="border-color: var(--danger);">
+                <div class="d-flex align-items-center gap-5">
+                    <div class="text-end border-start ps-4">
+                        <p class="h4 text-muted mb-1">مداخلة</p>
+                        <p class="h2 fw-bold">أ. محمد جمال</p>
+                    </div>
+                    <div class="text-end">
+                        <p class="h4 text-muted mb-1">ضيف الشرف</p>
+                        <p class="h1 text-danger fw-black">د. الطاهر أحمد الطاهر</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 12: Question 5 -->
+    <section id="slide-12" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <div class="subtitle-badge">السؤال الخامس</div>
+            <h2 class="slide-title mb-5">سؤال القرار والالتزام</h2>
+            <div class="content-card d-inline-block px-5">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="text-end">
+                        <p class="h3 fw-bold mb-1">المتحدث</p>
+                        <p class="h1 text-teal fw-black">أ. محمد العبيد</p>
+                    </div>
+                    <i class="bi bi-person-video3 display-3 text-gold"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 13: Question 6 -->
+    <section id="slide-13" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <div class="subtitle-badge">السؤال السادس</div>
+            <h2 class="slide-title mb-5">سؤال الاستمرارية والضغط</h2>
+            <div class="content-card d-inline-block px-5">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="text-end">
+                        <p class="h3 fw-bold mb-1">المتحدث</p>
+                        <p class="h1 text-teal fw-black">أ. محمد مصطفى</p>
+                    </div>
+                    <i class="bi bi-person-video3 display-3 text-gold"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 14: Question 7 -->
+    <section id="slide-14" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <div class="subtitle-badge bg-success">السؤال السابع</div>
+            <h2 class="slide-title mb-5">سؤال الأثر والمعنى: العطاء</h2>
+            <div class="content-card d-inline-block px-5">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="text-end">
+                        <p class="h3 fw-bold mb-1">المتحدث</p>
+                        <p class="h1 text-teal fw-black">د. الطاهر أحمد الطاهر</p>
+                    </div>
+                    <i class="bi bi-person-video3 display-3 text-gold"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 15: Audience Questions (Live) -->
+    <section id="slide-15" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <h2 class="slide-title">أسئلة الجمهور</h2>
+            <div class="live-panel mt-5 bg-white bg-opacity-50"
+                style="border: 3px solid var(--primary-teal); border-radius: 35px; padding: 50px;">
+                <div id="commentBox" class="text-center">
+                    <i class="bi bi-telegram display-1 mb-4 text-primary opacity-75"></i>
+                    <h3 id="currentCommentAuthor" class="display-6 fw-bold">بانتظار مشاركاتكم...</h3>
+                    <p id="currentCommentText" class="display-5 fw-black mt-3">أرسل سؤالك عبر التيليجرام أو الدردشة
+                        المباشرة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 16: Guest -->
+    <section id="slide-16" class="slide-section" style="display:none;">
+        <div class="slide-container">
+            <h2 class="slide-title">ضيف الشرف</h2>
+            <div class="content-card mt-5 text-center">
+                <div class="mb-4">
+                    <img src="https://pbs.twimg.com/profile_images/1481669069802938378/dvvJlLQX_400x400.jpg"
+                        style="width: 250px; height: 250px; border-radius: 50%; border: 8px solid var(--primary-teal); box-shadow: 0 20px 40px rgba(0,0,0,0.1);"
+                        alt="Sheikh">
+                </div>
+                <h3 class="display-4 fw-bold" style="color: var(--dark-accent);">دكتور / الطاهر أحمد الطاهر</h3>
+                <p class="h3 fw-bold text-muted mt-2">أستاذ الثقافة الإسلامية</p>
+                <div class="viz-container d-flex justify-content-center gap-2 mt-5" style="height: 80px;" id="vizBars">
+                    <!-- Bars items -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 17: Closing -->
+    <section id="slide-17" class="slide-section" style="display:none;">
+        <div class="sudan-silhouette"></div>
+        <div class="slide-container">
+            <h1 class="display-title">ختاماً..</h1>
+            <p class="slogan-quote mb-5">«نلتقي لنرتقي، وبالعلمِ نبني السودان..»</p>
+            <div class="content-card d-inline-block px-5 py-4">
+                <h4 class="fw-bold mb-3">تابعونا للمزيد من التحديثات</h4>
+                <div class="d-flex justify-content-center gap-4">
+                    <span dir="ltr"><i class="bi bi-telegram text-primary"></i> @Mo7awer6</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="key-hint">استخدم الأسهم في لوحة المفاتيح للتنقل (يمين/يسار)</div>
+
+    <button class="nav-btn btn-next" onclick="changeSlide(1)">التالي <i class="bi bi-arrow-left"></i></button>
+    <button class="nav-btn btn-prev" onclick="changeSlide(-1)"><i class="bi bi-arrow-right"></i> السابق</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+        const totalSlides = 17;
+
+        // 1. Recover state from URL or LocalStorage
+        const urlParams = new URLSearchParams(window.location.search);
+        const savedSlide = localStorage.getItem('currentPresentationSlide');
+        let currentSlide = parseInt(urlParams.get('slide')) || parseInt(savedSlide) || 1;
+
+        // Apply initial slide immediately
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlide(currentSlide);
+        });
+
+        function showSlide(n) {
+            // Hide all first
+            document.querySelectorAll('.slide-section').forEach(s => s.style.display = 'none');
+
+            // Bounds check
+            if (n > totalSlides) n = 1;
+            if (n < 1) n = totalSlides;
+            currentSlide = n;
+
+            // Show new
+            const slide = document.getElementById(`slide-${currentSlide}`);
+            if (slide) slide.style.display = 'flex';
+
+            // Save state
+            localStorage.setItem('currentPresentationSlide', currentSlide);
+            const newUrl = new URL(window.location);
+            newUrl.searchParams.set('slide', currentSlide);
+            window.history.replaceState({}, '', newUrl);
+        }
+
+        function changeSlide(dir) {
+            showSlide(currentSlide + dir);
+        }
+
+        // Initialize Visualizer Bars
+        const viz = document.getElementById('vizBars');
+        for (let i = 0; i < 20; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'viz-bar';
+            viz.appendChild(bar);
+        }
+
+        // Socket sync
+        socket.on('state_updated', (state) => {
+            if (state.social && state.social.active) {
+                updateSocialDisplay(state.social.author, state.social.content);
+            }
+        });
+
+        socket.on('update_social', (data) => {
+            updateSocialDisplay(data.author, data.content);
+            // Optionally switch to Slide 15 automatically when a new comment arrives
+            // currentSlide = 15;
+            // document.querySelectorAll('.slide-section').forEach(s => s.style.display = 'none');
+            // document.getElementById('slide-15').style.display = 'flex';
+        });
+
+        function updateSocialDisplay(author, content) {
+            document.getElementById('currentCommentAuthor').textContent = author || 'مشارك';
+            document.getElementById('currentCommentText').textContent = content;
+        }
+
+        // Real Audio Visualization
+        let audioContext;
+        let analyser;
+        let dataArray;
+        let source;
+
+        async function startAudioVisualizer() {
+            try {
+                if (!audioContext) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    analyser = audioContext.createAnalyser();
+                    analyser.fftSize = 64; // Small size for fewer bars
+
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+                    source = audioContext.createMediaStreamSource(stream);
+                    source.connect(analyser);
+
+                    const bufferLength = analyser.frequencyBinCount;
+                    dataArray = new Uint8Array(bufferLength);
+
+                    drawVisualizer();
+                } else if (audioContext.state === 'suspended') {
+                    await audioContext.resume();
+                }
+            } catch (err) {
+                console.error("Error accessing microphone:", err);
+            }
+        }
+
+        function drawVisualizer() {
+            requestAnimationFrame(drawVisualizer);
+
+            if (!analyser) return;
+
+            analyser.getByteFrequencyData(dataArray);
+
+            const bars = document.querySelectorAll('.viz-bar');
+            const center = Math.floor(bars.length / 2);
+
+            // Mirror Effect: Center outward for symmetry
+            for (let i = 0; i < center; i++) {
+                // Pick diverse frequency bands
+                const index = i * 2;
+                const value = dataArray[index] || 10;
+
+                // Scale value to height (min 12px, max 70px)
+                const height = Math.max(12, (value / 255) * 70);
+
+                // Calculate opacity based on loudness
+                const opacity = 0.6 + (value / 510);
+
+                // Update mirrored pairs
+                // Left Side (growing from center to left)
+                const leftBar = bars[center - 1 - i];
+                if (leftBar) {
+                    leftBar.style.height = height + 'px';
+                    leftBar.style.opacity = opacity;
+                    leftBar.style.transition = 'height 0.05s ease'; // slight smoothing
+                }
+
+                // Right Side (growing from center to right)
+                const rightBar = bars[center + i];
+                if (rightBar) {
+                    rightBar.style.height = height + 'px';
+                    rightBar.style.opacity = opacity;
+                    rightBar.style.transition = 'height 0.05s ease';
+                }
+            }
+        }
+
+        // Start audio context on first user interaction to satisfy browser policies
+        document.body.addEventListener('click', () => {
+            startAudioVisualizer();
+        }, { once: true });
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+    </script>
+</body>
+
+</html>
